@@ -1,0 +1,38 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug LMOrders.API",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/LMOrders.API/bin/Debug/net9.0/LMOrders.API.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/LMOrders.API",
+      "stopAtEntry": false,
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)",
+        "uriFormat": "%s/swagger"
+      },
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5000"
+      },
+      "sourceFileMap": {
+        "/Views": "${workspaceFolder}/Views"
+      }
+    },
+    {
+      "name": "Debug Tests",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/LMOrders.Tests/bin/Debug/net9.0/LMOrders.Tests.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/LMOrders.Tests",
+      "console": "internalConsole",
+      "stopAtEntry": false
+    }
+  ]
+}
